@@ -1,0 +1,6 @@
+<% if @comments.count <= 1 %>
+  <%= turbo_stream.replace "comments_results", partial: "comments/comment_list", locals: { comments: @comments } %>
+<% else %>
+  <%= turbo_stream.prepend "comments_container", partial: "comments/comment", locals: { comment: @comment } %>
+<% end %>
+<%= turbo_stream.replace "comment_form_wrapper", partial: "comments/form", locals: { comment: Comment.new } %>

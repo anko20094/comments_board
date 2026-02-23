@@ -1,27 +1,54 @@
-<%= form_with(model: comment, class: "contents") do |form| %>
-  <% if comment.errors.any? %>
-    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
-      <h2><%= pluralize(comment.errors.count, "error") %> prohibited this comment from being saved:</h2>
+<div id="comment_form_wrapper" class="w-full max-w-2xl mx-auto">
+  <%= form_with(model: comment, data: {
+    controller: "comments-form",
+    action: "turbo:submit-end->comments-form#reset"
+  }, class: "bg-white p-5 md:p-6 rounded-xl border border-gray-100 shadow-sm transition-all") do |f| %>
+    <%= hidden_field_tag :query, params[:query] %>
 
-      <ul class="list-disc ml-6">
-        <% comment.errors.each do |error| %>
-          <li><%= error.full_message %></li>
-        <% end %>
-      </ul>
+    <% if comment.errors.any? %>
+      <div data-comments-form-target="errors" class="bg-red-50 text-red-600 p-3 mb-5 rounded-lg border border-red-100 shadow-sm">
+        <ul class="list-disc ml-5 text-sm space-y-1">
+          <% comment.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="space-y-4">
+      <div class="group">
+        <%= f.label :author, "Author", class: "block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5 ml-1" %>
+        <%= f.text_field :author,
+                         placeholder: "Your name...",
+                         data: {
+                           comments_form_target: "author",
+                           action: "input->comments-form#validate input->comments-form#hideErrors"
+                         },
+                         class: "w-full bg-gray-50 border-gray-100 border rounded-lg p-2.5 text-sm focus:bg-white focus:border-blue-400 focus:ring-2 focus:ring-blue-50 outline-none transition-all placeholder:text-gray-300" %>
+        <div class="flex justify-end mt-1 px-1">
+          <span data-comments-form-target="authorCounter" class="text-[10px] font-medium text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">0/15</span>
+        </div>
+      </div>
+
+      <div class="group">
+        <%= f.label :content, "Content", class: "block text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1.5 ml-1" %>
+        <%= f.text_area :content,
+                        placeholder: "What's on your mind?",
+                        data: {
+                          comments_form_target: "content",
+                          action: "input->comments-form#validate input->comments-form#hideErrors"
+                        },
+                        class: "w-full bg-gray-50 border-gray-100 border rounded-lg p-2.5 text-sm focus:bg-white focus:border-blue-400 focus:ring-2 focus:ring-blue-50 outline-none transition-all placeholder:text-gray-300 min-h-[90px] resize-none" %>
+        <div class="flex justify-end mt-1 px-1">
+          <span data-comments-form-target="counter" class="text-[10px] font-medium text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">0/250</span>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <%= f.submit "Post Comment",
+                     data: { comments_form_target: "submit" },
+                     class: "w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-lg shadow-sm shadow-blue-100 transition-all active:scale-95 disabled:bg-gray-200 disabled:text-gray-400 disabled:shadow-none cursor-pointer disabled:cursor-not-allowed" %>
+      </div>
     </div>
   <% end %>
-
-  <div class="my-5">
-    <%= form.label :author %>
-    <%= form.text_field :author, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": comment.errors[:author].none?, "border-red-400 focus:outline-red-600": comment.errors[:author].any?}] %>
-  </div>
-
-  <div class="my-5">
-    <%= form.label :content %>
-    <%= form.textarea :content, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": comment.errors[:content].none?, "border-red-400 focus:outline-red-600": comment.errors[:content].any?}] %>
-  </div>
-
-  <div class="inline">
-    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
-  </div>
-<% end %>
+</div>

@@ -1,0 +1,5 @@
+<% if @comments.any? %>
+  <%= turbo_stream.remove @comment %>
+<% else %>
+  <%= turbo_stream.replace 'comments_results', partial: 'comments/comment_list', locals: { comments: @comments } %>
+<% end %>
