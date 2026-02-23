@@ -1,24 +1,68 @@
-# README
+# Comments Board
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Simple Rails app for creating, searching, and deleting comments with Turbo updates.
 
-Things you may want to cover:
+## Stack
 
-* Ruby version
+- Ruby on Rails 8.1
+- SQLite
+- Hotwire (Turbo + Stimulus)
+- Tailwind CSS
 
-* System dependencies
+## Features
 
-* Configuration
+- Create comments with validations:
+  - `author` is required, minimum 15 chars
+  - `content` is required, maximum 250 chars
+- Delete comments
+- Search comments by author/content (`LIKE` match)
+- Live UI updates via Turbo Streams broadcast
 
-* Database creation
+## Local Setup
 
-* Database initialization
+1. Install dependencies:
 
-* How to run the test suite
+```bash
+bundle install
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+2. Prepare database:
 
-* Deployment instructions
+```bash
+bin/rails db:prepare
+```
 
-* ...
+3. Start app:
+
+```bash
+bin/dev
+```
+
+4. Open:
+
+`http://localhost:3000/comments`
+
+## Useful Commands
+
+Run tests:
+
+```bash
+bin/rails test
+```
+
+Run linter:
+
+```bash
+bin/rubocop
+```
+
+Run security checks:
+
+```bash
+bin/brakeman
+bin/bundler-audit
+```
+
+## Deployment
+
+This project includes Kamal config (`config/deploy.yml`) and Dockerfile for containerized deployment.
